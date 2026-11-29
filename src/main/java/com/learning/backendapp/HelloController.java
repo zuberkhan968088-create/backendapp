@@ -1,18 +1,22 @@
 package com.learning.backendapp;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HelloController {
 
-    @GetMapping("/hello")
-    public Map<String, String> hello() {
+    @GetMapping("/user/{name}")
+    public Map<String, Object> user(@PathVariable String name) {
 
         return Map.of(
-                "name", "Mohit",
-                "role", "Backend Developer"
+                "name", name,
+                "role", "Backend Developer",
+                "city", "Bengaluru",
+                "experience", 1
         );
     }
 }

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mini GTA</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+        }
+
+        #gameArea {
+            width: 900px;
+            height: 550px;
+            border: 2px solid black;
+            position: relative;
+            background: #8bdc84;
+            overflow: hidden;
+        }
+
+        #road {
+            width: 180px;
+            height: 550px;
+            background: #555;
+            position: absolute;
+            left: 350px;
+            top: 0;
+        }
+
+        #car {
+            width: 80px;
+            height: 45px;
+            background: red;
+            position: absolute;
+            left: 400px;
+            top: 120px;
+            border-radius: 10px;
+        }
+
+        #player {
+            width: 70px;
+            height: 100px;
+            position: absolute;
+            left: 100px;
+            top: 100px;
+            z-index: 10;
+        }
+
+        #coin {
+            width: 30px;
+            height: 30px;
+            background: gold;
+            border-radius: 50%;
+            position: absolute;
+            left: 250px;
+            top: 220px;
+        }
+
+        #enemy {
+            width: 45px;
+            height: 45px;
+            background: black;
+            position: absolute;
+            left: 700px;
+            top: 250px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Mini GTA</h1>
+
+<h2>Score: <span id="score">0</span></h2>
+
+<h2>Health: <span id="health">100</span></h2>
+
+<div id="gameArea">
+
+    <div id="road"></div>
+
+    <div id="car"></div>
+
+    <img id="player" src="images/player.avif">
+
+    <div id="coin"></div>
+
+    <div id="enemy"></div>
+
+</div>
+
+<script>
+
+let player = document.getElementById("player");
+let coin = document.getElementById("coin");
+let enemy = document.getElementById("enemy");
+
+let score = 0;
+let health = 100;
+
+let scoreElement = document.getElementById("score");
+let healthElement = document.getElementById("health");
+
+let x = 100;
+let y = 100;
+
+document.addEventListener("keydown", function(event){
+
+    if(event.key === "w"){
+        y -= 10;
+    }
+
+    if(event.key === "s"){
+        y += 10;
+    }
+
+    if(event.key === "a"){
+        x -= 10;
+    }
+
+    if(event.key === "d"){
+        x += 10;
+    }
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+
+    let playerRect = player.getBoundingClientRect();
+    let coinRect = coin.getBoundingClientRect();
+    let enemyRect = enemy.getBoundingClientRect();
+
+    // Coin Collision
+    if (
+        playerRect.left < coinRect.right &&
+        playerRect.right > coinRect.left &&
+        playerRect.top < coinRect.bottom &&
+        playerRect.bottom > coinRect.top
+    ) {
+
+        score = score + 10;
+
+        scoreElement.innerText = score;
+
+        let randomX = Math.floor(Math.random() * 800);
+        let randomY = Math.floor(Math.random() * 450);
+
+        coin.style.left = randomX + "px";
+        coin.style.top = randomY + "px";
+    }
+
+    // Enemy Collision
+    if (
+        playerRect.left < enemyRect.right &&
+        playerRect.right > enemyRect.left &&
+        playerRect.top < enemyRect.bottom &&
+        playerRect.bottom > enemyRect.top
+    ) {
+
+        health = health - 1;
+
+        healthElement.innerText = health;
+
+        if(health <= 0){
+            alert("GAME OVER");
+            health = 100;
+            score = 0;
+
+            healthElement.innerText = health;
+            scoreElement.innerText = score;
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
